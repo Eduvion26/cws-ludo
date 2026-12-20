@@ -53,7 +53,7 @@ function buildBoard(){const b=$('board');b.innerHTML='';const map=new Map();
  // Base blocks occupy four 6x6 corners; centre is 3x3.
  for(let r=0;r<15;r++)for(let c=0;c<15;c++){const el=document.createElement('div');el.className='cell';const info=map.get(cellKey(r,c));if(info){el.classList.add('track');if(info.safe)el.classList.add('safe');if(info.type==='lane')el.style.background=['#fecaca','#bbf7d0','#fef08a','#bfdbfe'][info.p];}
  const base= r<6&&c<6?0:r<6&&c>=9?1:r>=9&&c>=9?2:r>=9&&c<6?3:-1;
- if(base>=0){el.className='base '+colors[base];el.style.gridColumn=(c+1)+' / span 1';el.style.gridRow=(r+1)+' / span 1';if((r===1||r===4)&&(c===1||c===4)){const dot=document.createElement('div');dot.className='token '+colors[base]+' mini';dot.textContent='';el.append(dot)}}
+ if(base>=0){el.className='base '+colors[base];el.style.gridColumn=(c+1)+' / span 1';el.style.gridRow=(r+1)+' / span 1';}
  else if(info){el.className='cell track'+(info.safe?' safe':'');if(info.type==='lane')el.style.background=['#fecaca','#bbf7d0','#fef08a','#bfdbfe'][info.p];}
  b.append(el);
  }
