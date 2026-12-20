@@ -1,83 +1,52 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><title>CWS Ludo — Play. Roll. Win.</title>
-<style>
-:root{--bg:#0b1020;--panel:#151d32;--muted:#9aa7bd;--ink:#f7f9ff;--red:#ef4444;--green:#22c55e;--yellow:#facc15;--blue:#3b82f6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#26365c 0,#0b1020 55%);color:var(--ink);font:15px/1.45 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-button,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 17px;font-weight:800;color:#111827;background:#f8fafc;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.06)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.wrap{max-width:1180px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#facc15,#f97316);display:grid;place-items:center;color:#111827;font-size:22px;font-weight:1000;box-shadow:0 8px 30px #f59e0b44}.brand h1{font-size:22px;letter-spacing:.4px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.pill{border:1px solid #34415d;background:#18233b;color:#c7d2e5;border-radius:99px;padding:8px 13px;font-size:12px}
-.layout{display:grid;grid-template-columns:minmax(300px,1fr) 310px;gap:20px;align-items:start}.board-card,.side{background:#111a2d;border:1px solid #26334d;border-radius:22px;box-shadow:0 18px 60px #0004}.board-card{padding:clamp(8px,2vw,18px)}.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#e8edf5;border:5px solid #e8edf5;border-radius:13px;overflow:hidden;position:relative}
-.cell{position:relative;border:1px solid #d5dce7;background:#f8fafc;min-width:0;min-height:0}.cell.track{background:#fff}.cell.safe:after{content:'★';position:absolute;inset:0;display:grid;place-items:center;color:#94a3b8;font-size:clamp(7px,1.5vw,16px);pointer-events:none}.base{grid-column:span 6;grid-row:span 6;display:grid;place-items:center;padding:9%;border:3px solid #fff}.base.red{background:#ef4444}.base.green{background:#22c55e}.base.yellow{background:#facc15}.base.blue{background:#3b82f6}.yard{background:#ffffffd9;border-radius:14px;width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:12%}.token{border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0004;display:grid;place-items:center;font-weight:900;color:#fff;min-width:0;min-height:0;cursor:pointer;position:relative;z-index:2}.token.red{background:#dc2626}.token.green{background:#16a34a}.token.yellow{background:#eab308;color:#332500}.token.blue{background:#2563eb}.token.selectable{outline:3px solid #111827;outline-offset:1px;animation:pulse .8s infinite alternate}.token.mini{width:72%;height:72%;margin:auto;font-size:clamp(7px,1.2vw,13px)}@keyframes pulse{to{transform:scale(1.13)}}.center{grid-column:7/span 3;grid-row:7/span 3;background:conic-gradient(from 45deg,#22c55e 0 25%,#facc15 0 50%,#3b82f6 0 75%,#ef4444 0);display:grid;place-items:center;border:2px solid #fff}.center span{background:#101827;color:white;border:2px solid #fff;border-radius:50%;width:45%;height:45%;display:grid;place-items:center;font-weight:1000;font-size:clamp(8px,1.3vw,15px)}
-.side{padding:18px;display:flex;flex-direction:column;gap:16px}.turn{padding:15px;border-radius:16px;background:#1b2942;border:1px solid #34415d}.turn small{color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-size:10px}.turn h2{margin:5px 0 0;font-size:20px}.dice-row{display:flex;align-items:center;gap:14px}.dice{width:66px;height:66px;background:#fff;color:#111827;border-radius:15px;display:grid;place-items:center;font-size:42px;box-shadow:0 6px 18px #0003}.dice.rolling{animation:spin .45s ease}@keyframes spin{50%{transform:rotate(180deg) scale(.8)}}.roll{flex:1;background:linear-gradient(135deg,#facc15,#fb923c)}.status{color:#cbd5e1;min-height:42px;font-size:13px}.players{display:grid;gap:8px}.player{display:flex;align-items:center;justify-content:space-between;background:#1a263c;border:1px solid #2d3b55;border-radius:12px;padding:10px 12px}.player.active{border-color:#facc15;box-shadow:inset 3px 0 #facc15}.player-name{display:flex;align-items:center;gap:9px;font-weight:750}.dot{width:11px;height:11px;border-radius:50%}.player small{color:#9aa7bd}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;background:#273650;color:#e5edfa;font-size:12px}.rules{color:#aab7cc;font-size:12px;margin:0;padding-left:18px}.rules li{margin:5px 0}.setup{max-width:540px;margin:5vh auto;background:#111a2d;border:1px solid #2a3854;border-radius:24px;padding:28px;box-shadow:0 25px 80px #0007}.setup h2{font-size:28px;margin:0 0 5px}.setup p{color:#aab7cc;margin:0 0 22px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;color:#b9c5d8;font-weight:700}.field select{background:#1c2941;border:1px solid #3a4b68;color:white;padding:12px;border-radius:11px}.primary{width:100%;background:linear-gradient(135deg,#facc15,#fb923c);margin-top:12px}.hidden{display:none!important}.footer{text-align:center;color:#6f7d95;font-size:11px;margin-top:20px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.turn,.players{grid-column:span 1}.dice-row,.status,.actions,.rules{grid-column:1/-1}.board-card{max-width:650px;margin:auto;width:100%}}@media(max-width:520px){.wrap{padding:14px 9px 30px}.top{margin-bottom:12px}.brand h1{font-size:18px}.pill{font-size:10px}.side{display:flex}.setup{margin:4vh 10px;padding:22px}.board{border-width:3px}}
-</style>
-</head>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CWS Ludo – Play. Roll. Win.</title>
+<meta name="description" content="CWS Ludo by Code With Shaurya – play Ludo against the computer or with friends on one device.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<div class="wrap">
-<header class="top"><div class="brand"><div class="logo">C</div><div><h1>CWS LUDO</h1><small>PLAY. ROLL. WIN.</small></div></div><div class="pill">CODE WITH SHAURYA</div></header>
-<section id="setup" class="setup"><h2>Ready to roll? 🎲</h2><p>Classic Ludo fun. Choose how you want to play.</p>
-<div class="field"><label for="mode">GAME MODE</label><select id="mode"><option value="cpu">Single Player · vs Computer</option><option value="local">Local Multiplayer · Same Device</option></select></div>
-<div class="field"><label for="count">NUMBER OF PLAYERS</label><select id="count"><option value="2">2 Players</option><option value="3">3 Players</option><option value="4" selected>4 Players</option></select></div>
-<div class="field" id="difficultyField"><label for="difficulty">CPU DIFFICULTY</label><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div>
-<button class="primary" id="start">START GAME →</button>
+<section id="home" class="screen active">
+  <div class="logo">CWS Ludo</div>
+  <p class="tag">Play. Roll. Win.</p>
+  <p class="by">by Code With Shaurya</p>
+  <div class="pawns"><i style="--c:#ef4444"></i><i style="--c:#22c55e"></i><i style="--c:#facc15"></i><i style="--c:#3b82f6"></i></div>
+  <div class="stack">
+    <button class="btn big" id="play">▶ Play</button>
+    <button class="btn ghost" id="rulesH">📖 Rules</button>
+    <button class="btn ghost mute"></button>
+  </div>
 </section>
-<main id="game" class="layout hidden">
-<div class="board-card"><div id="board" class="board" aria-label="Ludo board"></div></div>
-<aside class="side">
-<div class="turn"><small>Current turn</small><h2 id="turnName">Red's turn</h2></div>
-<div class="dice-row"><div class="dice" id="dice">⚀</div><button class="roll" id="roll">ROLL DICE</button></div>
-<div class="status" id="status">Roll the dice to begin.</div>
-<div><strong style="font-size:13px">PLAYERS</strong><div class="players" id="players"></div></div>
-<div class="actions"><button id="restart">↻ Restart</button><button id="home">⌂ Home</button><button id="mute">♫ Sound: On</button></div>
-<div><strong style="font-size:13px">QUICK RULES</strong><ul class="rules"><li>Roll a 6 to bring a token out.</li><li>Roll a 6 to earn an extra turn.</li><li>Capture opponents on non-safe squares.</li><li>Reach home with an exact roll.</li><li>First to finish all 4 tokens wins.</li></ul></div>
-</aside></main><div class="footer">© CWS Ludo · A Code With Shaurya game</div>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-const colors=['red','green','yellow','blue'], names=['Red','Green','Yellow','Blue'];
-// Standard 52-square outer route, clockwise from the red start.
-const route=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
-const starts=[0,13,26,39], safe=[0,8,13,21,26,34,39,47];
-const lanes=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
-const yards=[{r:0,c:0},{r:0,c:9},{r:9,c:9},{r:9,c:0}];
-let players=[],turn=0,dice=0,rolling=false,gameOver=false,muted=false,mode='cpu',difficulty='medium',audio;
-const token=(p,t)=>players[p].tokens[t];
-function makePlayers(n){players=Array.from({length:n},(_,i)=>({color:colors[i],name:names[i],cpu:mode==='cpu'&&i>0,tokens:[-1,-1,-1,-1]}));}
-function cellKey(r,c){return r+','+c}
-function coordFor(p,pos){if(pos<0)return null;if(pos<52)return route[(starts[p]+pos)%52];if(pos<57)return lanes[p][pos-52];return null}
-function buildBoard(){const b=$('board');b.innerHTML='';const map=new Map();
- route.forEach(([r,c],i)=>map.set(cellKey(r,c),{type:'track',safe:safe.includes(i)}));
- lanes.forEach((lane,p)=>lane.forEach(([r,c])=>map.set(cellKey(r,c),{type:'lane',p})));
- // Base blocks occupy four 6x6 corners; centre is 3x3.
- for(let r=0;r<15;r++)for(let c=0;c<15;c++){const el=document.createElement('div');el.className='cell';const info=map.get(cellKey(r,c));if(info){el.classList.add('track');if(info.safe)el.classList.add('safe');if(info.type==='lane')el.style.background=['#fecaca','#bbf7d0','#fef08a','#bfdbfe'][info.p];}
- const base= r<6&&c<6?0:r<6&&c>=9?1:r>=9&&c>=9?2:r>=9&&c<6?3:-1;
- if(base>=0){el.className='base '+colors[base];el.style.gridColumn=(c+1)+' / span 1';el.style.gridRow=(r+1)+' / span 1';}
- else if(info){el.className='cell track'+(info.safe?' safe':'');if(info.type==='lane')el.style.background=['#fecaca','#bbf7d0','#fef08a','#bfdbfe'][info.p];}
- b.append(el);
- }
- // Rebuild as absolute-coordinate 15x15 grid; overlay token pieces by cell position.
- const center=document.createElement('div');center.className='center';center.innerHTML='<span>CWS</span>';b.append(center);
- renderTokens();
-}
-function renderTokens(){document.querySelectorAll('.piece').forEach(e=>e.remove());players.forEach((pl,p)=>pl.tokens.forEach((pos,t)=>{let coord;if(pos<0){const base=yards[p],spots=[[1,1],[1,4],[4,1],[4,4]];coord=[base.r+spots[t][0],base.c+spots[t][1]];}else if(pos>=57)return;else coord=coordFor(p,pos);
- const [r,c]=coord;const el=document.createElement('button');el.className='token '+pl.color+' piece';el.textContent=t+1;el.title=pl.name+' token '+(t+1);el.style.position='absolute';el.style.width='5.7%';el.style.height='5.7%';el.style.left=(c/15*100+0.15)+'%';el.style.top=(r/15*100+0.15)+'%';el.style.padding='0';el.style.fontSize='clamp(8px,1.2vw,13px)';el.style.transform='translate(0,0)';el.style.zIndex='5';el.dataset.p=p;el.dataset.t=t;if(isLegal(p,t))el.classList.add('selectable');el.addEventListener('click',()=>moveToken(p,t));$('board').append(el);
- }));}
-function isLegal(p,t){const pos=token(p,t);if(!dice||gameOver||p!==turn)return false;if(pos===-1)return dice===6;if(pos>=57)return false;return pos+dice<=57}
-function legalMoves(p=turn){return [0,1,2,3].filter(t=>isLegal(p,t))}
-function renderPlayers(){$('players').innerHTML=players.map((p,i)=>'<div class="player '+(i===turn?'active':'')+'"><div class="player-name"><span class="dot" style="background:var(--'+p.color+')"></span>'+p.name+(p.cpu?' · CPU':'')+'</div><small>'+p.tokens.filter(x=>x===57).length+'/4 home</small></div>').join('');$('turnName').textContent=players[turn].name+(players[turn].cpu?' · CPU':'')+"'s turn";}
-function status(s){$('status').textContent=s}
-function sound(freq=440,dur=.08){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.stop(audio.currentTime+dur)}catch(e){}}
-function nextTurn(extra=false){if(!extra)turn=(turn+1)%players.length;dice=0;renderPlayers();renderTokens();$('roll').disabled=players[turn].cpu; if(players[turn].cpu)setTimeout(cpuTurn,650);}
-function rollDice(){if(rolling||dice||gameOver||players[turn].cpu)return;rolling=true;$('roll').disabled=true;const d=$('dice');d.classList.add('rolling');let count=0;const timer=setInterval(()=>{d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)];if(++count>=8){clearInterval(timer);dice=1+Math.floor(Math.random()*6);d.textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][dice-1];d.classList.remove('rolling');rolling=false;sound(520,.12);status(players[turn].name+' rolled '+dice+'. '+(legalMoves().length?'Choose a highlighted token.':'No legal move.'));renderTokens();if(!legalMoves().length)setTimeout(()=>{const six=dice===6;status('No legal move.');nextTurn(six)},700);else if(players[turn].cpu)setTimeout(cpuTurn,500);}} ,55)}
-function moveToken(p,t){if(p!==turn||!isLegal(p,t))return;let pos=token(p,t);pos=pos===-1?0:pos+dice;players[p].tokens[t]=pos;let captured=[];if(pos<52&&!safe.includes((starts[p]+pos)%52)){players.forEach((op,oi)=>{if(oi===p)return;op.tokens.forEach((v,ti)=>{if(v>=0&&v<52&&(starts[oi]+v)%52===(starts[p]+pos)%52){op.tokens[ti]=-1;captured.push(op.name)}})});}
-sound(680,.1);if(captured.length){status('Captured '+captured.join(', ')+'!');sound(240,.2)}else if(pos===57){status(players[p].name+' brought a token home!');sound(820,.15)}else status(players[p].name+' moved token '+(t+1)+'.');
-const six=dice===6,won=players[p].tokens.every(v=>v===57);dice=0;renderTokens();if(won){gameOver=true;status('🏆 '+players[p].name+' wins the game!');$('turnName').textContent=players[p].name+' wins!';$('roll').disabled=true;renderPlayers();return;}nextTurn(six);}
-function cpuTurn(){if(gameOver||!players[turn]?.cpu)return;if(!dice){rollCpu();return}const moves=legalMoves();if(!moves.length){nextTurn(dice===6);return}let scored=moves.map(t=>{const pos=token(turn,t),dest=pos<0?0:pos+dice;let score=Math.random()*2;if(dest===57)score+=100;if(pos<0)score+=12;if(dest<52&&!safe.includes((starts[turn]+dest)%52)){players.forEach((op,oi)=>{if(oi!==turn)op.tokens.forEach(v=>{if(v>=0&&v<52&&(starts[oi]+v)%52===(starts[turn]+dest)%52)score+=difficulty==='hard'?70:difficulty==='medium'?40:12})})}if(dest<52&&safe.includes((starts[turn]+dest)%52))score+=difficulty==='easy'?3:14;if(dest>=52)score+=8;return{t,score}});scored.sort((a,b)=>b.score-a.score);moveToken(turn,scored[0].t)}
-function rollCpu(){if(gameOver||!players[turn]?.cpu)return;dice=1+Math.floor(Math.random()*6);$('dice').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][dice-1];status(players[turn].name+' rolled '+dice+'.');sound(500,.08);if(!legalMoves().length){setTimeout(()=>nextTurn(dice===6),650);return}setTimeout(cpuTurn,650)}
-function start(){mode=$('mode').value;difficulty=$('difficulty').value;makePlayers(Number($('count').value));turn=0;dice=0;gameOver=false;$('setup').classList.add('hidden');$('game').classList.remove('hidden');$('dice').textContent='⚀';$('roll').disabled=false;buildBoard();renderPlayers();status('Red starts. Roll the dice!')}
-$('mode').addEventListener('change',()=>{$('difficultyField').classList.toggle('hidden',$('mode').value!=='cpu')});
-$('start').onclick=start;$('roll').onclick=rollDice;$('restart').onclick=()=>{start()};$('home').onclick=()=>{$('game').classList.add('hidden');$('setup').classList.remove('hidden')};$('mute').onclick=()=>{muted=!muted;$('mute').textContent='♫ Sound: '+(muted?'Off':'On')};
-</script>
+
+<section id="setup" class="screen"><div class="card setup">
+  <h2>Game setup</h2>
+  <h3>Select mode</h3>
+  <div class="seg" data-k="mode"><button data-v="single">🤖 Single Player</button><button data-v="local">👥 Local Multiplayer</button></div>
+  <h3>Select players</h3>
+  <div class="seg" data-k="n"><button data-v="2">2 Players</button><button data-v="3">3 Players</button><button data-v="4">4 Players</button></div>
+  <div id="diffBox"><h3>CPU difficulty</h3>
+  <div class="seg" data-k="diff"><button data-v="easy">Easy</button><button data-v="medium">Medium</button><button data-v="hard">Hard</button></div></div>
+  <h3>Player names</h3><div id="names"></div>
+  <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn" id="start">Start game</button></div>
+</div></section>
+
+<section id="game" class="screen">
+  <header class="bar">
+    <button class="btn ghost sm" id="home">🏠 Home</button><b>CWS Ludo</b>
+    <span><button class="btn ghost sm" id="restart">↻ Restart</button><button class="btn ghost sm" id="rulesG">📖 Rules</button><button class="btn ghost sm mute"></button></span>
+  </header>
+  <div id="msg"></div>
+  <div class="wrap">
+    <div id="board"></div>
+    <aside class="side">
+      <div class="card tc"><div id="turn"></div>
+        <div id="dice"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <button class="btn" id="roll">🎲 Roll dice</button></div>
+      <div class="card" id="players"></div>
+    </aside>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<script src="js/board.js"></script><script src="js/audio.js"></script><script src="js/ai.js"></script><script src="js/game.js"></script><script src="js/ui.js"></script>
 </body></html>
