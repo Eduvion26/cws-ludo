@@ -105,7 +105,7 @@
     cfg = { mode: S.mode, diff: S.diff, seats: SEATS[S.n], names: [...$('names').children].map((x, i) => x.value.trim() || 'Player ' + (i + 1)) };
     launch();
   };
-  $('home').onclick = goHome; $('restart').onclick = launch;
+  $('homeBtn').onclick = goHome; $('restart').onclick = launch;
   $('rulesH').onclick = $('rulesG').onclick = openRules;
   $('roll').onclick = $('dice').onclick = doRoll;
   document.querySelectorAll('.mute').forEach(b => b.onclick = () => { C.Snd.toggle(); muteLabels(); });
