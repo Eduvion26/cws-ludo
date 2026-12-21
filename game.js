@@ -50,11 +50,11 @@
       this.upd();
       if (p.t.every(q => q === 56)) { this.phase = 'over'; C.Snd.win(); C.ui.win(this, p); return; }
       await this.sleep(hit.length || p.t[i] === 56 ? 1100 : 350);
-      this.next(v === 6);
+      this.next(v === 6 || hit.length > 0, hit.length > 0 ? 'capture' : 'six');
     }
-    next(again) {
+    next(again, why = 'six') {
       if (this.dead) return;
-      if (again) this.say(`🎉 ${this.p.name} rolled a 6 – roll again!`); else this.cur = (this.cur + 1) % this.players.length;
+      if (again) this.say(why === 'capture' ? `🎯 ${this.p.name} captured a token – bonus turn!` : `🎉 ${this.p.name} rolled a 6 – roll again!`); else this.cur = (this.cur + 1) % this.players.length;
       this.turn();
     }
   };
